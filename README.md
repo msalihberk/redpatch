@@ -107,6 +107,8 @@ The agent evaluates the patch and provides feedback on whether the vulnerability
 
 # 🏗️ Architecture
 
+➡️ [**Read the full technical analysis (Medium)**](https://meetcyber.net/building-redpatch-how-i-built-an-ai-powered-appsec-playground-with-fastapi-docker-e95691bc6c57)
+
 RedPatch is built as a lightweight **host orchestration engine** rather than a collection of hardcoded labs.
 
 ```mermaid
