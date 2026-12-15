@@ -219,10 +219,6 @@ redpatch
                  │
                  ▼
           redpatch-labs
-                 │
-        ┌────────┼────────┐
-        ▼        ▼        ▼
-      SQLi     IDOR     Command Injection
 ```
 
 The engine manages **how labs run**.
@@ -432,7 +428,7 @@ The source tree follows the same separation as the runtime architecture:
 * [x] Isolated workspaces
 * [x] AI-assisted verification
 * [x] Docker distribution
-* [ ] More vulnerability categories
+* [x] More vulnerability categories
 * [ ] Additional LLM providers
 * [ ] Automated security regression testing
 * [ ] Expanded lab ecosystem
