@@ -11,7 +11,7 @@
             "image_tag": "redpatch-lab/sqli-0:v1.0.0",
             "port": 5000,
             "dev_path": "./labs/sqli-0",
-            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.0.0/sqli-0.tar.gz"
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/sqli-0.tar.gz"
           }
         ]
       },
@@ -26,7 +26,7 @@
             "image_tag": "redpatch-lab/idor-0:v1.0.0",
             "port": 5001,
             "dev_path": "./labs/idor-0",
-            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.0.0/idor-0.tar.gz"
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/idor-0.tar.gz"
           }
         ]
       },
@@ -41,7 +41,97 @@
             "image_tag": "redpatch-lab/cmdi-0:v1.0.0",
             "port": 5002,
             "dev_path": "./labs/cmdi-0",
-            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.0.0/cmdi-0.tar.gz"
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/cmdi-0.tar.gz"
+          }
+        ]
+      },
+      "XSS": {
+        "description": "Cross-Site Scripting (XSS) occurs when untrusted content is rendered as executable browser content.",
+        "submodules": [
+          {
+            "id": "xss-0",
+            "title": "Stored XSS - Community Comments",
+            "description": "This laboratory demonstrates stored cross-site scripting through unsafe rendering of user-submitted comments.",
+            "category": "web",
+            "image_tag": "redpatch-lab/xss-0:v1.0.0",
+            "port": 5003,
+            "dev_path": "./labs/xss-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/xss-0.tar.gz"
+          }
+        ]
+      },
+      "LFI": {
+        "description": "Local File Inclusion (LFI) occurs when user-controlled paths allow an application to read files outside an intended directory.",
+        "submodules": [
+          {
+            "id": "lfi-0",
+            "title": "LFI - Document Portal Traversal",
+            "description": "This laboratory demonstrates path traversal through a document-reading endpoint that does not restrict file access to its public directory.",
+            "category": "web",
+            "image_tag": "redpatch-lab/lfi-0:v1.0.0",
+            "port": 5004,
+            "dev_path": "./labs/lfi-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/lfi-0.tar.gz"
+          }
+        ]
+      },
+      "SSRF": {
+        "description": "Server-Side Request Forgery (SSRF) occurs when an application makes server-side requests to attacker-controlled destinations.",
+        "submodules": [
+          {
+            "id": "ssrf-0",
+            "title": "SSRF - Internal Admin Service",
+            "description": "This laboratory demonstrates how an unrestricted URL-fetching service can be used to reach an internal application endpoint.",
+            "category": "web",
+            "image_tag": "redpatch-lab/ssrf-0:v1.0.0",
+            "port": 5005,
+            "dev_path": "./labs/ssrf-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/ssrf-0.tar.gz"
+          }
+        ]
+      },
+      "BrokenAuth": {
+        "description": "Broken Authentication includes flaws in login and session handling that allow an attacker to impersonate users.",
+        "submodules": [
+          {
+            "id": "broken-auth-0",
+            "title": "Broken Authentication - Predictable Session Token",
+            "description": "This laboratory demonstrates privilege escalation caused by treating a predictable username value as an authenticated session token.",
+            "category": "web",
+            "image_tag": "redpatch-lab/broken-auth-0:v1.0.0",
+            "port": 5006,
+            "dev_path": "./labs/broken-auth-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/broken-auth-0.tar.gz"
+          }
+        ]
+      },
+      "FileUpload": {
+        "description": "Insecure File Upload vulnerabilities allow untrusted files to be stored or served without adequate validation.",
+        "submodules": [
+          {
+            "id": "file-upload-0",
+            "title": "Insecure File Upload - Public Attachments",
+            "description": "This laboratory demonstrates the risks of trusting client-provided filenames and extensions when saving publicly accessible uploads.",
+            "category": "web",
+            "image_tag": "redpatch-lab/file-upload-0:v1.0.0",
+            "port": 5007,
+            "dev_path": "./labs/file-upload-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/file-upload-0.tar.gz"
+          }
+        ]
+      },
+      "InsecureDeserialization": {
+        "description": "Insecure Deserialization occurs when untrusted serialized data is interpreted as native objects or executable instructions.",
+        "submodules": [
+          {
+            "id": "insecure-deserialization-0",
+            "title": "Insecure Deserialization - Pickle Payload",
+            "description": "This laboratory demonstrates the risks of deserializing attacker-controlled pickle data and contrasts it with validated JSON input.",
+            "category": "web",
+            "image_tag": "redpatch-lab/insecure-deserialization-0:v1.0.0",
+            "port": 5008,
+            "dev_path": "./labs/insecure-deserialization-0",
+            "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/insecure-deserialization-0.tar.gz"
           }
         ]
       }
