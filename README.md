@@ -69,7 +69,7 @@ Interact with an intentionally vulnerable application and investigate its attack
 **Find the vulnerability. Exploit the application. Capture the flag.**
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/ff3e75a8-31f7-4efb-ad6f-fab2d8b44396" width="100%" autoplay loop muted playsinline></video>
+  <video src="https://github.com/user-attachments/assets/adb3f297-15b8-47a9-96aa-0d53dcec3dbf" width="100%" autoplay loop muted playsinline></video>
 </p>
 
 <br>
@@ -80,7 +80,7 @@ The vulnerable application's source becomes available through the built-in works
 **Inspect the vulnerable code. Patch it. Verify the remediation.**
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/bab6065d-615d-465d-b56f-27bfd381b837" width="100%" autoplay loop muted playsinline></video>
+  <video src="https://github.com/user-attachments/assets/13647221-0431-4ca3-af72-fbdb35f5d315" width="100%" autoplay loop muted playsinline></video>
 </p>
 
 
