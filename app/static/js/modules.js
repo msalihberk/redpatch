@@ -117,23 +117,107 @@ async function checkAllDownloadStatuses() {
     }
 }
 
+async function readDownloadEvents(response, onProgress) {
+    if (!response.body) throw new Error('Download progress is unavailable.');
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    const handleEvent = (eventText) => {
+        const data = eventText
+            .split('\n')
+            .filter(line => line.startsWith('data:'))
+            .map(line => line.slice(5).trimStart())
+            .join('\n');
+        if (!data) return null;
+
+        const event = JSON.parse(data);
+        if (event.type === 'error') throw new Error(event.message || 'Download failed.');
+        onProgress(event);
+        return event.type === 'complete' ? event : null;
+    };
+
+    while (true) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done });
+        buffer = buffer.replace(/\r\n/g, '\n');
+
+        let boundary = buffer.indexOf('\n\n');
+        while (boundary !== -1) {
+            const event = handleEvent(buffer.slice(0, boundary));
+            buffer = buffer.slice(boundary + 2);
+            if (event) return event;
+            boundary = buffer.indexOf('\n\n');
+        }
+
+        if (done) break;
+    }
+
+    if (buffer.trim()) {
+        const event = handleEvent(buffer);
+        if (event) return event;
+    }
+    throw new Error('Download stream ended before completion.');
+}
+
+function updateDownloadProgress(button, percentage) {
+    const progressLabel = button.querySelector('.download-progress-label');
+    const progressBar = button.querySelector('[role="progressbar"]');
+    const progressFill = button.querySelector('.download-progress-bar');
+
+    if (typeof percentage !== 'number') {
+        progressLabel.textContent = 'Downloading...';
+        return;
+    }
+
+    const boundedPercentage = Math.max(0, Math.min(percentage, 100));
+    progressLabel.textContent = `Downloading... ${boundedPercentage}%`;
+    progressBar.setAttribute('aria-valuenow', String(boundedPercentage));
+    progressFill.style.width = `${boundedPercentage}%`;
+}
+
 async function downloadLab(button) {
     const { module, labId } = button.dataset;
     const original = button.innerHTML;
+    const label = button.querySelector('.download-label');
+    const icon = button.querySelector('.download-icon');
+    const progress = button.querySelector('.download-progress');
+
     button.disabled = true;
-    button.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Downloading...</span>';
+    label.classList.add('hidden');
+    icon.classList.add('hidden');
+    progress.classList.remove('hidden');
     try {
         const response = await fetch(
             `/api/labs/${encodeURIComponent(module)}/${encodeURIComponent(labId)}/download`,
             { method: 'POST' }
         );
-        const payload = await response.json();
-        if (!response.ok) throw new Error(payload.detail || 'Download failed.');
-        button.innerHTML = '<i class="fa-solid fa-check"></i><span>Lab Downloaded</span>';
+        if (!response.ok) {
+            const payload = await response.json();
+            throw new Error(payload.detail || 'Download failed.');
+        }
+        await readDownloadEvents(response, event => {
+            if (event.type === 'progress') {
+                updateDownloadProgress(button, event.percentage);
+            }
+        });
+        progress.classList.add('hidden');
+        label.classList.remove('hidden');
+        icon.classList.remove('hidden');
+        label.textContent = 'Lab Downloaded';
+        icon.className = 'fa-solid fa-check text-xs';
     } catch (error) {
-        button.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Download Failed</span>';
+        progress.classList.add('hidden');
+        label.classList.remove('hidden');
+        icon.classList.remove('hidden');
+        label.textContent = 'Download Failed';
+        icon.className = 'fa-solid fa-triangle-exclamation text-xs';
         alert(error.message || 'The lab archive could not be downloaded.');
-        setTimeout(() => { button.innerHTML = original; button.disabled = false; }, 1800);
+        setTimeout(() => {
+            button.innerHTML = original;
+            button.disabled = false;
+        }, 1800);
         return;
     }
     button.disabled = false;

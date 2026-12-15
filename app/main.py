@@ -13,6 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import asyncio
 import uuid
 import logging
 import base64
@@ -20,7 +21,7 @@ import json
 
 import httpx
 from fastapi import FastAPI, Request, Response, HTTPException, Form
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
@@ -246,16 +247,56 @@ async def launch_lab(request: Request, module: str, lab_id: str):
 @app.post("/api/labs/{module}/{lab_id}/download")
 async def download_lab(module: str, lab_id: str):
     get_manifest_lab(module, lab_id)
-    try:
-        _, _, downloaded = await run_in_threadpool(LabManager().download_lab, module, lab_id)
-    except RuntimeError as exc:
-        logger.warning("Lab download failed for %s/%s: %s", module, lab_id, exc)
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
-    return {
-        "status": "success",
-        "downloaded": downloaded,
-        "message": "Lab archive downloaded." if downloaded else "Lab archive is already cached.",
-    }
+    manager = LabManager()
+    progress_events = asyncio.Queue()
+    loop = asyncio.get_running_loop()
+
+    def report_progress(downloaded_bytes: int, total_bytes: int | None):
+        loop.call_soon_threadsafe(
+            progress_events.put_nowait,
+            (downloaded_bytes, total_bytes),
+        )
+
+    download_task = asyncio.create_task(
+        run_in_threadpool(manager.download_lab, module, lab_id, report_progress)
+    )
+
+    async def stream_progress():
+        while not download_task.done() or not progress_events.empty():
+            try:
+                downloaded_bytes, total_bytes = await asyncio.wait_for(
+                    progress_events.get(),
+                    timeout=0.1,
+                )
+            except asyncio.TimeoutError:
+                continue
+
+            percentage = (
+                min(int(downloaded_bytes * 100 / total_bytes), 99)
+                if total_bytes
+                else None
+            )
+            yield f"data: {json.dumps({'type': 'progress', 'percentage': percentage})}\n\n"
+
+        try:
+            _, _, downloaded = await download_task
+        except RuntimeError as exc:
+            logger.warning("Lab download failed for %s/%s: %s", module, lab_id, exc)
+            event = {"type": "error", "message": str(exc)}
+        else:
+            event = {
+                "type": "complete",
+                "percentage": 100,
+                "downloaded": downloaded,
+                "message": "Lab archive downloaded." if downloaded else "Lab archive is already cached.",
+            }
+        yield f"data: {json.dumps(event)}\n\n"
+
+    return StreamingResponse(
+        stream_progress(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @app.post("/api/labs/{module}/{lab_id}/reset")

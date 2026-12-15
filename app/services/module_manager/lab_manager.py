@@ -19,6 +19,7 @@ import io
 import os
 import shutil
 import tarfile
+from collections.abc import Callable
 from pathlib import Path
 from app.core.config import settings
 import requests
@@ -112,7 +113,12 @@ class LabManager:
             shutil.rmtree(temporary, ignore_errors=True)
         return destination
 
-    def download_lab(self, module: str, lab_id: str) -> tuple[dict, Path, bool]:
+    def download_lab(
+        self,
+        module: str,
+        lab_id: str,
+        progress_callback: Callable[[int, int | None], None] | None = None,
+    ) -> tuple[dict, Path, bool]:
         """
         Stream a package once into the local cache; never retain partial files.
         Note: AI was used to draft the initial boilerplate/logic for this function, followed by manual refactoring.
@@ -129,10 +135,23 @@ class LabManager:
         try:
             with requests.get(lab["download_url"], stream=True, timeout=(10, 300)) as response:
                 response.raise_for_status()
+                try:
+                    total_bytes = int(response.headers["Content-Length"])
+                except (KeyError, ValueError):
+                    total_bytes = None
+                if total_bytes is not None and total_bytes <= 0:
+                    total_bytes = None
+                if progress_callback:
+                    progress_callback(0, total_bytes)
+
+                downloaded_bytes = 0
                 with temporary.open("wb") as file:
                     for chunk in response.iter_content(chunk_size=1024 * 1024):
                         if chunk:
                             file.write(chunk)
+                            downloaded_bytes += len(chunk)
+                            if progress_callback:
+                                progress_callback(downloaded_bytes, total_bytes)
             temporary.replace(archive)
         except requests.RequestException as exc:
             temporary.unlink(missing_ok=True)
