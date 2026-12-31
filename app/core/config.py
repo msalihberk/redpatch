@@ -22,6 +22,7 @@ load_dotenv()
 
 DEFAULT_CONFIG = {
     "API_KEY": "",
+    "API_BASE_URL": "",
     "LLM_PROVIDER": "gemini",
     "MODEL": "gemini-flash-lite-latest",
 }
@@ -39,19 +40,21 @@ def create_default_config(file_path: str):
 class Settings:
     def __init__(self):
         self.PROJECT_NAME: str = "RedPatch"
-        self.VERSION: str = "v1.1.2"
+        self.VERSION: str = "v1.2.0"
 
         self.CONFIG_JSON: str = os.getenv("CONFIG_JSON", "core/config.json").strip()
         self.ARCHIVE_DIR: str = os.getenv("ARCHIVE_DIR", "labs/archives").strip()
 
         self.LLM_PROVIDER: str = self.get_config_json("LLM_PROVIDER", "gemini")
         self.API_KEY: str = self.get_config_json("API_KEY", "")
+        self.API_BASE_URL: str = self.get_config_json("API_BASE_URL", "")
         self.MODEL: str = self.get_config_json("MODEL", "gemini-flash-lite-latest")
 
     def get_options(self):
         return {
             "LLM_PROVIDER" : self.LLM_PROVIDER,
             "API_KEY" : self.API_KEY,
+            "API_BASE_URL": self.API_BASE_URL,
             "MODEL" : self.MODEL
         }
 
@@ -59,10 +62,11 @@ class Settings:
         self.set_config_json(config)
         self.LLM_PROVIDER = config.get("LLM_PROVIDER", "")
         self.API_KEY = config.get("API_KEY", "")
+        self.API_BASE_URL = config.get("API_BASE_URL", "")
         self.MODEL = config.get("MODEL", "")
 
     def validate(self):
-        if not self.API_KEY:
+        if self.LLM_PROVIDER.lower() != "ollama" and not self.API_KEY:
             raise ValueError("API_KEY is not configured.")
 
         self.validate_config()
@@ -71,7 +75,7 @@ class Settings:
         if not os.path.exists(self.CONFIG_JSON) or not os.path.isfile(self.CONFIG_JSON):
             create_default_config(self.CONFIG_JSON)
 
-    def get_config_json(self, key:str, default:str):
+    def get_config_json(self, key: str, default: str | None):
         self.validate_config()
 
         with open(self.CONFIG_JSON, "r") as f:
@@ -82,7 +86,7 @@ class Settings:
                 return json_config[key]
 
             except KeyError:
-                if not default:
+                if default is None:
                     raise KeyError(f"Key {key} not found in config.json")
                 return default
 

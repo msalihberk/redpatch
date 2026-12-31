@@ -264,13 +264,14 @@ The AI service is intentionally separated behind a provider abstraction.
                     ▼
              Provider Interface
                     │
-                    ▼
-             Gemini Provider
+       ┌────────────┼────────────┬────────────┐
+       ▼            ▼            ▼            ▼
+    Gemini       ChatGPT       Claude       Ollama
 ```
 
 This means the rest of RedPatch does not need to depend directly on provider-specific API implementations.
 
-The current configuration primarily supports Google Gemini.
+RedPatch supports Google Gemini, ChatGPT (OpenAI), Claude (Anthropic), and local Ollama. Choose a provider and model in **Settings**; cloud providers require their API key, while Ollama does not.
 
 ### ⚙️ Managing Configuration
 
@@ -281,6 +282,9 @@ Launch the application and click the **Settings** icon in the navbar to open the
 * **LLM Provider** (e.g., `gemini`)
 * **API Key**
 * **Model Selection** (e.g., `gemini-flash-lite-latest`)
+* **Ollama API Base URL** (optional; defaults to `http://localhost:11434/v1`)
+
+When RedPatch runs in Docker and Ollama runs on the host, set its base URL to `http://host.docker.internal:11434/v1`. The selected Ollama model must already be available locally.
 
 #### 2. Local Configuration File
 Alternatively, you can edit `app/core/config.json` directly:
@@ -288,6 +292,7 @@ Alternatively, you can edit `app/core/config.json` directly:
 ```json
 {
   "API_KEY": "your_gemini_api_key_here",
+  "API_BASE_URL": "",
   "LLM_PROVIDER": "gemini",
   "MODEL": "gemini-flash-lite-latest"
 }

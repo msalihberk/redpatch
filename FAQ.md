@@ -5,11 +5,7 @@
 - **Coder Mode:** You act as the defender. Your goal is to open the vulnerable file, patch the code, save it, and verify the patch via the AI Analysis tool.
 
 ### 2. Why is the AI Analysis button not working?
-To use the AI Analysis agent, you must configure a valid API key in your environment. Create a `.env` file in the root directory and supply your LLM credentials:
-```env
-API_KEY=your_actual_api_key_here
-```
-Refer to `app/core/config.py` for default provider options (e.g. Gemini, OpenAI).
+Select a provider and configure its model and credentials in **Settings**. Gemini, ChatGPT (OpenAI), and Claude (Anthropic) require their provider API key. Local Ollama does not require a key; make sure Ollama is running and the configured API base URL is reachable from RedPatch. When RedPatch runs in Docker and Ollama runs on the host, use `http://host.docker.internal:11434/v1`.
 
 ### 3. How do lab updates get reflected in the workspace?
 RedPatch extracts the lab contents dynamically from the Docker image target `/app` folder. If you modify files in the editor and save, RedPatch pushes the updates directly to the running container. If you break the application, you can hit the **Reset Lab** button to start fresh.

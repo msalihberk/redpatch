@@ -147,11 +147,15 @@ class AIConfigurations:
 
         if analysis is None:
             response_text = getattr(response, "text", None)
-            if not response_text:
-                raise ValueError("Gemini returned an empty response.")
-            try:
-                analysis = VulnerabilityAnalysis.model_validate_json(response_text)
-            except (ValueError, json.JSONDecodeError) as exc:
-                raise ValueError("Gemini returned an invalid analysis response.") from exc
+            analysis = AIConfigurations.parse_analysis(response_text, "Gemini")
 
         return analysis
+
+    @staticmethod
+    def parse_analysis(response_text: str, provider_name: str = "AI provider") -> VulnerabilityAnalysis:
+        if not response_text:
+            raise ValueError(f"{provider_name} returned an empty response.")
+        try:
+            return VulnerabilityAnalysis.model_validate_json(response_text)
+        except (ValueError, json.JSONDecodeError) as exc:
+            raise ValueError(f"{provider_name} returned an invalid analysis response.") from exc

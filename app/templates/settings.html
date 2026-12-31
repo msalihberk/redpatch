@@ -71,7 +71,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                         LLM Provider
                     </label>
                     <div class="relative">
-                        <input type="text" id="llm_provider" name="llm_provider" value="{{ LLM_PROVIDER }}" required class="w-full bg-slate-950 border border-brand-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors font-mono">
+                        <select id="llm_provider" name="llm_provider" required class="w-full bg-slate-950 border border-brand-border rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors font-mono">
+                            <option value="gemini" {% if LLM_PROVIDER|lower == 'gemini' %}selected{% endif %}>Google Gemini</option>
+                            <option value="openai" {% if LLM_PROVIDER|lower in ['openai', 'chatgpt'] %}selected{% endif %}>ChatGPT (OpenAI)</option>
+                            <option value="anthropic" {% if LLM_PROVIDER|lower in ['anthropic', 'claude'] %}selected{% endif %}>Claude (Anthropic)</option>
+                            <option value="ollama" {% if LLM_PROVIDER|lower == 'ollama' %}selected{% endif %}>Local Ollama</option>
+                        </select>
                     </div>
                 </div>
 
@@ -84,16 +89,24 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                     </div>
                 </div>
 
-                <div>
+                <div id="api-key-field">
                     <label for="api_key" class="block text-xs font-mono uppercase tracking-wider text-brand-muted mb-2">
                         API Access Key
                     </label>
                     <div class="relative">
-                        <input type="password" id="api_key" name="api_key" value="{{ API_KEY }}" required class="w-full bg-slate-950 border border-brand-border rounded-lg pl-4 pr-10 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors font-mono">
+                        <input type="password" id="api_key" name="api_key" value="{{ API_KEY }}" class="w-full bg-slate-950 border border-brand-border rounded-lg pl-4 pr-10 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors font-mono">
                         <button type="button" onclick="toggleApiKey()" class="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-slate-200 transition-colors focus:outline-none">
                             <i id="toggleIcon" class="fa-solid fa-eye"></i>
                         </button>
                     </div>
+                </div>
+
+                <div id="api-base-url-field" class="hidden">
+                    <label for="api_base_url" class="block text-xs font-mono uppercase tracking-wider text-brand-muted mb-2">
+                        Ollama API Base URL
+                    </label>
+                    <input type="url" id="api_base_url" name="api_base_url" value="{{ API_BASE_URL }}" placeholder="http://localhost:11434/v1" class="w-full bg-slate-950 border border-brand-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors font-mono">
+                    <p class="mt-2 text-xs text-brand-muted">Leave blank to use the default. When RedPatch runs in Docker, use <code class="text-slate-300">http://host.docker.internal:11434/v1</code> to reach Ollama on the host.</p>
                 </div>
             </div>
 
@@ -126,6 +139,36 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 icon.classList.add('fa-eye');
             }
         }
+    </script>
+    <script>
+        const providerSelect = document.getElementById('llm_provider');
+        const apiKeyField = document.getElementById('api-key-field');
+        const apiKeyInput = document.getElementById('api_key');
+        const apiBaseUrlField = document.getElementById('api-base-url-field');
+        const modelInput = document.getElementById('model');
+        const defaultModels = {
+            gemini: 'gemini-flash-lite-latest',
+            openai: 'gpt-4o-mini',
+            anthropic: 'claude-haiku-4-5',
+            ollama: 'llama3.2'
+        };
+
+        function updateProviderFields(updateModel = false) {
+            const provider = providerSelect.value;
+            const isOllama = provider === 'ollama';
+            apiKeyField.classList.toggle('hidden', isOllama);
+            apiKeyInput.required = !isOllama;
+            apiKeyInput.disabled = isOllama;
+            if (isOllama) apiKeyInput.value = '';
+            apiBaseUrlField.classList.toggle('hidden', !isOllama);
+
+            if (updateModel && Object.values(defaultModels).includes(modelInput.value)) {
+                modelInput.value = defaultModels[provider];
+            }
+        }
+
+        providerSelect.addEventListener('change', () => updateProviderFields(true));
+        updateProviderFields();
     </script>
 </body>
 </html>

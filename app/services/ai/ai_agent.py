@@ -15,19 +15,29 @@
 
 from app.core.config import settings
 from app.services.ai.base import BaseLLMProvider, VulnerabilityAnalysis
+from app.services.ai.anthropic_provider import AnthropicProvider
 from app.services.ai.gemini_provider import GeminiProvider
+from app.services.ai.openai_compatible_provider import OllamaProvider, OpenAIProvider
 
 class RedTeamAgent:
     def __init__(self):
         self.provider: BaseLLMProvider = self._get_provider()
 
     def _get_provider(self) -> BaseLLMProvider:
-        provider_name = settings.LLM_PROVIDER.lower()
+        provider_name = settings.LLM_PROVIDER.strip().lower()
 
-        if provider_name == "gemini":
-            return GeminiProvider()
-        else:
+        providers = {
+            "gemini": GeminiProvider,
+            "openai": OpenAIProvider,
+            "chatgpt": OpenAIProvider,
+            "anthropic": AnthropicProvider,
+            "claude": AnthropicProvider,
+            "ollama": OllamaProvider,
+        }
+        provider_class = providers.get(provider_name)
+        if provider_class is None:
             raise ValueError(f"Unsupported or undefined LLM provider: {provider_name}")
+        return provider_class()
 
     async def run_attack(self, code: str, vulnerability_type: str, routes: list, lab_link: str) -> VulnerabilityAnalysis:
         return await self.provider.analyze_code(code, vulnerability_type, routes, lab_link)

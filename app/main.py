@@ -125,12 +125,14 @@ async def change_settings(
         request: Request,
         llm_provider: str = Form(None),
         api_key: str = Form(None),
+        api_base_url: str = Form(None),
         model: str = Form(None)
     ):
     if request.method == "POST":
         config_data = {
             "LLM_PROVIDER": llm_provider,
-            "API_KEY": api_key,
+            "API_KEY": api_key or "",
+            "API_BASE_URL": api_base_url or "",
             "MODEL": model
         }
         settings.set_options(config_data)
