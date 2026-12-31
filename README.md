@@ -41,8 +41,6 @@ RedPatch is an interactive, containerized application security playground and de
 
 Users begin in Pentester Mode, analyzing attack surfaces and exploiting flaws such as SQL Injection or IDOR to capture flags. They then transition to Coder Mode, gaining direct real-time access to the application's source code within an isolated workspace to write and apply root-cause security fixes. Finally, an AI Security Layer—built on an extensible provider abstraction—evaluates the applied patch to verify whether the vulnerability has been completely resolved. By decoupling the host orchestration engine from external laboratory definitions through a declarative manifest system (manifest.json), RedPatch provides a modular, lightweight, and scalable environment for practical cybersecurity education.
 
-#### Video Demo: [Youtube](https://youtu.be/HssfXp6wzpI)
-
 ---
 
 ## ⚡ What makes RedPatch different?
@@ -219,10 +217,6 @@ redpatch
                  │
                  ▼
           redpatch-labs
-                 │
-        ┌────────┼────────┐
-        ▼        ▼        ▼
-      SQLi     IDOR     Command Injection
 ```
 
 The engine manages **how labs run**.
@@ -432,7 +426,7 @@ The source tree follows the same separation as the runtime architecture:
 * [x] Isolated workspaces
 * [x] AI-assisted verification
 * [x] Docker distribution
-* [ ] More vulnerability categories
+* [x] More vulnerability categories
 * [ ] Additional LLM providers
 * [ ] Automated security regression testing
 * [ ] Expanded lab ecosystem
