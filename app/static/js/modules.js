@@ -207,6 +207,9 @@ async function downloadLab(button) {
         icon.classList.remove('hidden');
         label.textContent = 'Lab Downloaded';
         icon.className = 'fa-solid fa-check text-xs';
+        button.style.display = 'none';
+        const deleteButton = button.closest('.pt-4').querySelector('.delete-lab-button');
+        if (deleteButton) deleteButton.style.display = 'flex';
     } catch (error) {
         progress.classList.add('hidden');
         label.classList.remove('hidden');

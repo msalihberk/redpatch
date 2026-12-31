@@ -74,7 +74,11 @@ class LabManager:
         return None
 
     def archive_path(self, lab: dict) -> Path:
-        return self.ensure_archive_dir() / f"{lab['id']}.tar.gz"
+        return self.archive_paths(lab["id"])[1]
+
+    def archive_paths(self, lab_id: str) -> tuple[Path, Path]:
+        archive_dir = self.ensure_archive_dir()
+        return archive_dir / f"{lab_id}.tar", archive_dir / f"{lab_id}.tar.gz"
 
     def workspace_source_path(self, lab: dict) -> Path:
         return self.ensure_archive_dir() / "templates" / lab["id"]
@@ -158,25 +162,16 @@ class LabManager:
             raise RuntimeError(f"Lab archive download failed: {exc}") from exc
         return lab, archive, True
 
-    def is_lab_downloaded(self, lab_id:str):
-        tar_file = os.path.join(self.labs_directory, "archives", f"{lab_id}.tar")
-        tar_gz_file = os.path.join(self.labs_directory, "archives", f"{lab_id}.tar.gz")
+    def is_lab_downloaded(self, lab_id: str) -> bool:
+        return any(path.is_file() and path.stat().st_size > 0 for path in self.archive_paths(lab_id))
 
-        if not os.path.exists(tar_file) and not os.path.exists(tar_gz_file):
-            return False
-
-        return True
-
-    def delete_lab_file(self, lab_id:str):
-        tar_file = os.path.join(self.labs_directory, "archives", f"{lab_id}.tar")
-        tar_gz_file = os.path.join(self.labs_directory, "archives", f"{lab_id}.tar.gz")
-
-        file = tar_file if os.path.exists(tar_file) else tar_gz_file
-
-        if not os.path.exists(file):
+    def delete_lab_file(self, lab_id: str) -> None:
+        archive_files = [path for path in self.archive_paths(lab_id) if path.is_file()]
+        if not archive_files:
             raise ValueError("Invalid lab-id")
 
-        os.remove(file)
+        for path in archive_files:
+            path.unlink()
 
     def is_module_exist(self, module_name):
         return bool(module_name) and module_name in self.modules
