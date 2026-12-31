@@ -8,7 +8,7 @@
             "title": "SQL Injection - Authentication Bypass",
             "description": "This laboratory examines the authentication bypass vulnerability caused by adding user inputs directly into SQL queries.",
             "category": "web",
-            "image_tag": "redpatch-lab/sqli-0:v1.0.0",
+            "image_tag": "redpatch-lab/sqli-0:v1.1.0",
             "port": 5000,
             "dev_path": "./labs/sqli-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/sqli-0.tar.gz"
@@ -23,7 +23,7 @@
             "title": "IDOR - Access Control & Unauthorized Profile Inspection",
             "description": "This laboratory demonstrates how weak object-level authorization allows low-privileged users to inspect sensitive records of other accounts.",
             "category": "web",
-            "image_tag": "redpatch-lab/idor-0:v1.0.0",
+            "image_tag": "redpatch-lab/idor-0:v1.1.0",
             "port": 5001,
             "dev_path": "./labs/idor-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/idor-0.tar.gz"
@@ -38,7 +38,7 @@
             "title": "Command Injection - Arbitrary OS Execution via Network Diagnostics",
             "description": "This laboratory explores OS command injection risks in network utilities and demonstrates input sanitization and strict parameter isolation fixes.",
             "category": "web",
-            "image_tag": "redpatch-lab/cmdi-0:v1.0.0",
+            "image_tag": "redpatch-lab/cmdi-0:v1.1.0",
             "port": 5002,
             "dev_path": "./labs/cmdi-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/cmdi-0.tar.gz"
@@ -53,7 +53,7 @@
             "title": "Stored XSS - Community Comments",
             "description": "This laboratory demonstrates stored cross-site scripting through unsafe rendering of user-submitted comments.",
             "category": "web",
-            "image_tag": "redpatch-lab/xss-0:v1.0.0",
+            "image_tag": "redpatch-lab/xss-0:v1.1.0",
             "port": 5003,
             "dev_path": "./labs/xss-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/xss-0.tar.gz"
@@ -68,7 +68,7 @@
             "title": "LFI - Document Portal Traversal",
             "description": "This laboratory demonstrates path traversal through a document-reading endpoint that does not restrict file access to its public directory.",
             "category": "web",
-            "image_tag": "redpatch-lab/lfi-0:v1.0.0",
+            "image_tag": "redpatch-lab/lfi-0:v1.1.0",
             "port": 5004,
             "dev_path": "./labs/lfi-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/lfi-0.tar.gz"
@@ -83,7 +83,7 @@
             "title": "SSRF - Internal Admin Service",
             "description": "This laboratory demonstrates how an unrestricted URL-fetching service can be used to reach an internal application endpoint.",
             "category": "web",
-            "image_tag": "redpatch-lab/ssrf-0:v1.0.0",
+            "image_tag": "redpatch-lab/ssrf-0:v1.1.0",
             "port": 5005,
             "dev_path": "./labs/ssrf-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/ssrf-0.tar.gz"
@@ -98,7 +98,7 @@
             "title": "Broken Authentication - Predictable Session Token",
             "description": "This laboratory demonstrates privilege escalation caused by treating a predictable username value as an authenticated session token.",
             "category": "web",
-            "image_tag": "redpatch-lab/broken-auth-0:v1.0.0",
+            "image_tag": "redpatch-lab/broken-auth-0:v1.1.0",
             "port": 5006,
             "dev_path": "./labs/broken-auth-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/broken-auth-0.tar.gz"
@@ -113,7 +113,7 @@
             "title": "Insecure File Upload - Public Attachments",
             "description": "This laboratory demonstrates the risks of trusting client-provided filenames and extensions when saving publicly accessible uploads.",
             "category": "web",
-            "image_tag": "redpatch-lab/file-upload-0:v1.0.0",
+            "image_tag": "redpatch-lab/file-upload-0:v1.1.0",
             "port": 5007,
             "dev_path": "./labs/file-upload-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/file-upload-0.tar.gz"
@@ -128,7 +128,7 @@
             "title": "Insecure Deserialization - Pickle Payload",
             "description": "This laboratory demonstrates the risks of deserializing attacker-controlled pickle data and contrasts it with validated JSON input.",
             "category": "web",
-            "image_tag": "redpatch-lab/insecure-deserialization-0:v1.0.0",
+            "image_tag": "redpatch-lab/insecure-deserialization-0:v1.1.0",
             "port": 5008,
             "dev_path": "./labs/insecure-deserialization-0",
             "download_url": "https://github.com/msalihberk/redpatch-labs/releases/download/v1.1.0/insecure-deserialization-0.tar.gz"
