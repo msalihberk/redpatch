@@ -422,7 +422,7 @@ The source tree follows the same separation as the runtime architecture:
 * [x] AI-assisted verification
 * [x] Docker distribution
 * [x] More vulnerability categories
-* [ ] Additional LLM providers
+* [x] Additional LLM providers
 * [ ] Automated security regression testing
 * [ ] Expanded lab ecosystem
 
