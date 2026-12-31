@@ -4,7 +4,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - //./pipe/docker_engine:/var/run/docker.sock
       - lab_tmp:/app/labs/archives
     env_file:
       - path: .env
